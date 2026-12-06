@@ -20,7 +20,7 @@ extern size_t minPass;
 extern bool isSetCreated;
 
 extern std::unordered_set<wchar_t> loginSymbols;
-extern std::unordered_set<wchar_t> PassSymbols;
+extern std::unordered_set<wchar_t> passSymbols;
 
 void ChangeAccounts();
 void CreateNewAccount();

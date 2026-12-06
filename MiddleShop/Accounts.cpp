@@ -17,7 +17,7 @@ size_t maxPass = 16;
 size_t minPass = 8;
 
  std::unordered_set<wchar_t> loginSymbols;
- std::unordered_set<wchar_t> PassSymbols;
+ std::unordered_set<wchar_t> passSymbols;
 bool isSetCreated = false;
 void ChangeAccounts()
 {
@@ -111,7 +111,7 @@ void CreateNewAccount()
 				Err();
 			}
 		}
-		
+
 		while (true)
 		{
 			system("cls");
@@ -147,7 +147,7 @@ void CreateNewAccount()
 				Sleep(1500);
 				return;
 			}
-			
+
 			if (choose == L"1")
 			{
 				chooseStatus == L"User";
@@ -175,10 +175,61 @@ void CreateNewAccount()
 
 		while (true)
 		{
+			system("cls");
+			std::wcout << L"Логин:" << CheckLogin << L"\n";
+			std::wcout << L"Пароль:" << choosePass << L"\n";
+			std::wcout << L"Роль:" << chooseStatus << L"\n";
+			std::wcout << L"Подтвердить?\n1-Да\n2-Отмена\n\nВвод:";
+			Getline(choose);
+			if (choose == L"1")
+			{
+				std::wcout << L"Создание аккаунта";
+				for (size_t i = 0; i < 3; i++)
+				{
+					Sleep(650);
+					std::wcout << L" ";
+				}
+				Sleep(650);
 
+
+				ArrPushABack(userIdArr, userSize);
+				ArrPushABack(loginArr, userSize);
+				ArrPushABack(passArr, userSize);
+				ArrPushABack(fineArr, userSize);
+				ArrPushABack(awardArr, userSize);
+				userSize++;
+
+				userIdArr[userSize - 1] = userSize - 1;
+				loginArr[userSize - 1] = chooseLogin;
+				passArr[userSize - 1] = choosePass;
+				statusArr[userSize - 1] = chooseStatus;
+				fineArr[userSize - 1] = 0.0;
+				awardArr[userSize - 1] = 0.0;
+
+
+				std::wcout << L"Учётная запись создана\n\n";
+				Sleep(1500);
+				break;
+
+			}
+			else if (choose == L"2")
+			{
+				std::wcout << L"Отмена создания учётной записи\n";
+				Sleep(1500);
+				break;
+
+			}
+			else
+			{
+				Err();
+			}
 		}
 	}
 }
+	
+		
+	
+
 
 
 void CreateSet()
@@ -197,11 +248,13 @@ void CreateSet()
 	}
 	for (wchar_t i = L'!'; i <= L'~'; i++)
 	{
-		PassSymbols.insert(i);
+		passSymbols.insert(i);
 	}
 
 	isSetCreated = true;
 }
+
+
 
 
 
@@ -234,7 +287,7 @@ bool CheckLogin(const std::wstring& login)
 			Sleep(2000);
 			return false;
 		}
-		else if ((count < 3 && login[i] >=L'A'&& login[i]<=L'Z') || (login[i] >= L'a' && login[i] <= L'z'))
+		else if ((count < 3 && login[i] >= L'A' && login[i] <= L'Z') || (login[i] >= L'a' && login[i] <= L'z'))
 		{
 			count++;
 		}
@@ -248,7 +301,8 @@ bool CheckLogin(const std::wstring& login)
 		std::wcout << L"Слишком мало буквенных символов в пароле. Минимум" << count << L"\n\n";
 		return false;
 	}
-	
+
+
 
 }
 
@@ -260,33 +314,59 @@ bool CheckPass(const std::wstring& pass)
 		Sleep(1500);
 		return false;
 	}
-	
-	
 
 
 
-	int count = 0;
+
+
+	int SymbolCount = 0, letterCount = 0, letterCapCount = 0, numberCount = 0;
+
 	for (size_t i = 0; i < pass.size(); i++)
 	{
-		if (!loginSymbols.count(pass[i]))
+		if (!passSymbols.count(pass[i]))
 		{
-			std::wcout << L"Некоректные символы пароля!\n";
+			std::wcout << L"Некоректные символы логина!\n";
 			std::wcout << L"Допустимые символы: A-Z, a-z, 0-9 + спец символы\n\n";
-			Sleep(2000);
+			Sleep(1400);
 			return false;
 		}
 		/*else if ((count < 3 && pass[i] >= L'A' && login[i] <= L'Z') || (login[i] >= L'a' && login[i] <= L'z'))
 		{
 			count++;
 		}*/
+
+		if (std::iswdigit(pass[i]) && numberCount < 2)
+		{
+			numberCount++;
+		}
+		else if (pass[i] >= 'A' && pass[i] <= L'Z' && letterCapCount < 1)
+		{
+			letterCapCount++;
+		}
+		else if (pass[i] >= 'a' && pass[i] <= L'z' && letterCapCount < 4)
+		{
+			letterCapCount++;
+		}
+		else
+		{
+			SymbolCount++;
+		}
 	}
-	if (count >= 3)
+
+	if (SymbolCount > 0 && letterCount > 3 && letterCapCount > 0 && numberCount > 1)
 	{
 		return true;
 	}
 	else
 	{
-		std::wcout << L"Слишком мало буквенных символов в пароле. Минимум" << count << L"\n\n";
+		std::wcout << L"Некорректный пароль! Минимальные требования:\n";
+		std::wcout << L"Цифры - 2 и более\n";
+		std::wcout << L"Нижний регистр букв 4 - и более\n";
+		std::wcout << L"Верхний регистр букв - 1 и более:\n";
+		std::wcout << L"Специальные символы - 1 и более:\n";
+		Sleep(1600);
 		return false;
 	}
+	
+	
 }
