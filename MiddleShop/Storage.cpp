@@ -232,7 +232,7 @@ void ChangeStorage()
 		}
 		else if (choose == L"3")
 		{
-
+			RemoveProduct();
 		}
 		else if (choose == L"4")
 		{

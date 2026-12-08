@@ -121,7 +121,7 @@ void Start()
 
 			if (choose == L"7")
 			{
-
+				ChangeAccounts();
 
 			}
 
