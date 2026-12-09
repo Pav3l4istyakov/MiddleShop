@@ -2,6 +2,8 @@
 
 void Start()
 {
+	srand(time(NULL));
+	
 	while (true) // главный цикл программы
 	{
 		if (Login())
@@ -90,7 +92,7 @@ void Start()
 			Getline(choose);
 			if (choose == L"1")
 			{
-
+				Selling();
 			}
 
 			if (choose == L"2")

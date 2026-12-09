@@ -37,6 +37,17 @@ bool IsNotSameName(const std::wstring& chooseName, std::wstring* nameArr, size_t
 	}
 	return true;
 }
+int IsNotSame(const int& id, size_t* idArrCheck, size_t idArrCheckSize)
+{
+	for (size_t i = 0; i < idArrCheckSize; i++)
+	{
+		if (id == idArrCheck[i]-1)
+		{
+			return i;
+		}
+	}
+	return -1;
+}
 void Err()
 {
 	std::wcout << L"Некорректный ввод\n\n";

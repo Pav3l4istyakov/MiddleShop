@@ -499,7 +499,8 @@ void DeleteAccount()
 						if (pass == verifyPass && pass == passArr[currentId])
 						{
 							std::wcout << L"Удаление аккаунта";
-
+							ArrDeleteByIndex(userIdArr, userSize, id);
+							
 						}
 						else
 						{
