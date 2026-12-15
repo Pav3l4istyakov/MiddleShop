@@ -4,7 +4,10 @@
 #include "Sellings.hpp"
 void Start();
 bool Login();
+bool Logout();
 void SuperAdminMenu();
+void AdminMenu();
 void UserMenu();
+
 
 #endif // AUTHORIZATION_HPP

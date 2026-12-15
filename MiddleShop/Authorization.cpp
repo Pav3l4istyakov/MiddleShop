@@ -15,15 +15,15 @@ void Start()
 			}
 			else if (currentStatus == L"Admin")
 			{
-
+				AdminMenu();
 			}
 			else if (currentStatus == L"User")
 			{
-
+				UserMenu();
 			}
 			else
 			{
-				std::wcerr << L"\n\n_CURRENT_STATUS-LOGIN-ERROR\n\n";
+				std::wcerr << L"\n\n_CURRENT_STATUS_LOGIN-ERROR\n\n";
 			}
 		}
 		else
@@ -68,6 +68,30 @@ void Start()
 					std::wcout << L"Неверный логин или пароль. Повторите попытку.\n\n";
 					Sleep(1500);
 				}
+			}
+		}
+	}
+
+	bool Logout()
+	{
+		std::wstring choose;
+		while (true)
+		{
+			system("cls");
+			std::wcout << L"Для подтверждения выхода введите свой пароль или \"exit\" для возврата в меню" << "\n";
+			Getline(choose);
+			if (choose == L"exit" || choose == L"Exit")
+			{
+				return false;
+			}
+
+			else if (choose == passArr[currentId] || choose == passArr[0])
+			{
+				return true;
+			}
+			else
+			{
+				Err();
 			}
 		}
 	}
@@ -129,18 +153,129 @@ void Start()
 
 			if (choose == L"8")
 			{
-
+				ShowInCome();
 			}
 
-			if (choose == L"0")
+			else if (choose == L"0")
 			{
-				return;
+				if (Logout())
+				{
+					break;
+				}
 			}
 			else
 			{
 				Err();
 			}
 		}
+	}
+
+	void AdminMenu()
+	{
+		std::wstring choose;
+		while (true)
+		{
+			system("cls");
+
+			std::wcout << L"1 - Начать продажу\n";
+			std::wcout << L"2 - Показать склад\n";
+			std::wcout << L"3 - Пополнить товары\n";
+			std::wcout << L"4 - Списать товар\n";
+			std::wcout << L"5 - Редактировать сотрудников\n";
+			std::wcout << L"6 - Показать прибыль\n";
+			std::wcout << L"0 - выход\n\n";
+			std::wcout << L"Ввод:";
+			Getline(choose);
+			if (choose == L"1")
+			{
+				Selling();
+			}
+
+			if (choose == L"2")
+			{
+				ShowStorage();
+
+			}
+
+			if (choose == L"3")
+			{
+				AddProduct();
+			}
+
+			if (choose == L"4")
+			{
+				RemoveProduct();
+			}
+
+			if (choose == L"7")
+			{
+				ChangeAccounts();
+
+			}
+
+			if (choose == L"8")
+			{
+				ShowInCome();
+			}
+
+			else if (choose == L"0")
+			{
+				if (Logout())
+				{
+					break;
+				}
+			}
+			else
+			{
+				Err();
+			}
+		}
+	}
+
+	void UserMenu()
+	{
+			std::wstring choose;
+			while (true)
+			{
+				system("cls");
+
+				std::wcout << L"1 - Начать продажу\n";
+				std::wcout << L"2 - Показать склад\n";;
+				std::wcout << L"6 - Показать прибыль\n";
+				std::wcout << L"0 - выход\n\n";
+				std::wcout << L"Ввод:";
+				Getline(choose);
+				if (choose == L"1")
+				{
+					Selling();
+				}
+
+				if (choose == L"2")
+				{
+					ShowStorage();
+
+				}
+			
+
+
+				if (choose == L"8")
+				{
+					ShowInCome();
+				}
+
+				else if (choose == L"0")
+				{
+					if (Logout())
+					{
+						break;
+					}
+				}
+				else
+				{
+					Err();
+				}
+			}
+		
 	}
 
 

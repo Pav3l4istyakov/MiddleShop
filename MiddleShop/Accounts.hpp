@@ -28,6 +28,8 @@ void ShowUsers(int mode = 0);
 void ChangePass();
 void ChangeStatus();
 void DeleteAccount();
+void ShowInCome();
+void ChangeFine();
 
 void CreateSet();
 bool CheckLogin(const std::wstring& login);

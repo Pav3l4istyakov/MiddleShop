@@ -694,5 +694,60 @@ void RemoveProduct()
 		}
 	}
 }
+void ChangeStorageLimits()
+{
+	std::wstring chooseSize, pass;
+	size_t size = 0;
+	double sum = 0.0;
+	while (true)
+	{
+		if (currentStatus != L"SuperAdmin")
+		{
+			std::wcout << "У вас недостаточно полномочий\n\n";
+			Sleep(1200);
+			return;
+		}
+	
+
+		
+
+		std::wcout << L"Введите новый размер склада  или \"exit\" для выхода: ";
+		Getline(chooseSize);
+		if (chooseSize == L"exit" || chooseSize == L"Exit")
+		{
+			std::wcout << L"Отмена изменения размера склада\n\n";
+			Sleep(1600);
+			return;
+		}
+
+		if (IsNumber(chooseSize))
+		{
+			size = std::stoull(chooseSize);
+			if (size < 0|| currentStorageSize || size > 100000)
+			{
+				Err();
+			}
+
+
+			else
+			{
+				std::wcout << L"Введите пароль для подтверждения:";
+				Getline(pass);
+				if (pass(passArr[0]))
+				{
+					maxStorageSize = size;
+					std::wcout << "Успешно\n";
+					Sleep(1500);
+					return;
+				}
+					else
+					{
+					Err();
+					}
+				}
+			}
+
+		}
+}
 
 

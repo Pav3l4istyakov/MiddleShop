@@ -38,7 +38,7 @@ void ChangeAccounts()
 		std::wcout << L"2 - Показать всех сотрудников\n";
 		std::wcout << L"3 - Изменить пароль\n";
 		std::wcout << L"4 - Изменить уровни доступа\n";
-		std::wcout << L"5 - Редактировать премии и штрафы сотрудников\n";
+		std::wcout << L"5 - Редактировать премии  сотрудников\n";
 		std::wcout << L"6 - Удалить аккаунт\n";
 		std::wcout << L"0 - Выход\n\n";
 		std::wcout << L"Ввод: ";
@@ -518,6 +518,8 @@ void DeleteAccount()
 }
 
 
+
+
 	
 		
 	
@@ -662,4 +664,63 @@ bool CheckPass(const std::wstring& pass)
 	}
 	
 	
+}
+void ChangeFine()
+{
+	std::wstring chooseId, newSum, choose;
+	int id = 0;
+	double sum = 0.0;
+	while (true)
+	{
+		if (currentStatus != L"SuperAdmin")
+		{
+			std::wcout << "У вас недостаточно полномочий\n\n";
+		}
+	}
+
+	while (true)
+	{
+		ShowUsers(1);
+		std::wcout << L"Введите ID пользователя или \"exit\" для выхода: ";
+		Getline(chooseId);
+		if (chooseId == L"exit" || chooseId == L"Exit")
+		{
+			std::wcout << L"Отмена изменения штрафов\n\n";
+			Sleep(1600);
+			return;
+		}
+
+		if (IsNumber(chooseId))
+		{
+			id = std::stoi(chooseId);
+			if (id<1 || id>userSize - 1)
+			{
+				Err();
+			}
+			
+
+			else
+			{
+				std::wcout << L"Введите сумму штрафа:";
+				Getline(chooseSum);
+				if (isNumber(chooseSum))
+				{
+					sum = std::stod(chooseSum);
+					if (sum < 0 || sum > 10000 -  fineArr[id])
+					{
+						Err();
+					}
+					else
+					{
+						fineArr[id] += sum;
+						std::wcout << L"Штраф успешно выдан\n";
+						Sleep(1200);
+					}
+				}
+			}
+
+		}
+	}
+
+
 }
