@@ -11,6 +11,9 @@ size_t maxStorageSize = 20000;
 size_t currentStorageSize = 0;
 double maxPrice = 100000;
 
+
+
+
 void CreateStorage(int mode)
 {
     if (mode == 0 && !isStorageCreated)
@@ -60,6 +63,7 @@ void CreateStorage(int mode)
         std::wcout << L"Склад уже создан\n\n";
     }
 }
+
 
 void ShowStorage(int mode)
 {
@@ -750,5 +754,100 @@ void ChangeStorageLimits()
         }
     }
 }
+
+void CreateNewStorage()
+{
+    std::wstring choose;
+    sizeSt = 0;
+    currentStorageSize = 0;
+    isSetCreated = true;
+
+    if (isStorageCreated)
+    {
+        delete[] idArr;
+        delete[] nameArr;
+        delete[] countArr;
+        delete[] priceArr;
+    }
+
+    idArr = nullptr;
+    nameArr = nullptr;
+    countArr = nullptr;
+    priceArr = nullptr;
+    system("cls");
+    std::wcout << L"Пустой склад создан, можно заполнить товарами\n\n";
+    Sleep(1500);
+
+    while (true)
+    {
+        AddNewProduct();
+
+        while (true)
+        {
+            std::wcout << L"Добавить ещё товар?\n1-Да\n2-Нет чтобы закончить заполнение\n";
+            Getline(choose);
+
+            if (choose == L"1")
+            {
+                break;
+            }
+            else if (choose == L"2")
+            {
+                std::wcout << L"Успешное заполненение склада\n\n";
+                Sleep(1500);
+                return;
+            }
+            else
+            {
+                Err();
+            }
+
+        }
+    }
+
+
+
+
+}
+
+void ChoiceStorage()
+{
+    if (isStorageCreated)
+    {
+        return;
+    }
+
+    std::wstring choose;
+
+    while (true)
+    {
+        system("cls");
+        std::wcout << L"\n\n\t\t\tСоздание склада Vinyl Store\n\n";
+        std::wcout << L" Выберите вариант:\n";
+        std::wcout << L"1 - Использовать уже готовый склад\n ";
+        std::wcout << L"2 - Создать склад вручную\n ";
+        std::wcout << L"Ввод:";
+        Getline(choose);
+
+        if (choose == L"1")
+        {
+            CreateStorage();
+            return;
+        }
+        else if (choose == L"2")
+        {
+            CreateNewStorage();
+            return;
+        }
+        else
+        {
+            Err();
+        }
+
+    }
+}
+
+
+
 
 

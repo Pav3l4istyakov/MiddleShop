@@ -10,7 +10,7 @@ void Start()
         {
             if (currentStatus == L"SuperAdmin")
             {
-                CreateStorage();
+                ChoiceStorage();
                 SuperAdminMenu();
             }
             else if (currentStatus == L"Admin")
