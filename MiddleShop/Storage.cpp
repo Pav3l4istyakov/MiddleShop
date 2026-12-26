@@ -811,13 +811,13 @@ void CreateNewStorage()
 }
 
 void ChoiceStorage()
-{
+{ 
+    std::wstring choose;
+
     if (isStorageCreated)
     {
         return;
     }
-
-    std::wstring choose;
 
     while (true)
     {
