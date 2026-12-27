@@ -10,19 +10,28 @@ double* totalPriceArrCheck = nullptr;
 double cashIncome = 0.0;
 double nonCashIncome = 0.0;
 double cashBox = 0.0;
+double totalSumCheck = 0.0;
+double finalSumCheck = 0.0;
+double discountPercentCheck = 0.0;
+double discountRubCheck = 0.0;
 
 void InitCashBox()
 {
     cashBox = rand() % 4500 + 6000;
 }
 
+
+
 void Selling()
 {
     std::wstring chooseId, chooseCount, choose, chooseMoney;
-    int id = 0, cardChance = 0, sleepTimer = 0;
-    double totalSum = 0.0, money = 0.0;
+    int id = 0, cardChance = 0, sleepTimer = 0; double money = 0.0;
     size_t count = 0;
     bool isSellingBegin = false;
+    totalSumCheck = 0.0;
+    finalSumCheck = 0.0;
+    discountPercentCheck = 0.0;
+    discountRubCheck = 0.0;
 
     while (true)
     {
@@ -41,7 +50,8 @@ void Selling()
             while (true)
             {
                 system("cls");
-                PrintCheck(totalSum);
+                ApplyDiscounts();
+                PrintCheck(finalSumCheck);
                 std::wcout << L"1 - Оплатить\n2 - Добавить ещё товары\n3 - Отмена покупки\n\nВвод: ";
                 Getline(choose);
 
@@ -66,12 +76,12 @@ void Selling()
                                 money = 0.0;
                             }
 
-                            if (money < totalSum)
+                            if (money < finalSumCheck)
                             {
                                 std::wcout << L"Недостаточно средств!\n";
                                 Sleep(1200);
                             }
-                            else if (money - totalSum > cashBox)
+                            else if (money - finalSumCheck > cashBox)
                             {
                                 std::wcout << L"Нет возможности выдать сдачу\n\n";
                                 Sleep(1200);
@@ -80,12 +90,12 @@ void Selling()
                             {
                                 std::wcout << L"Принято: " << money << L" руб.\n";
                                 Sleep(500);
-                                std::wcout << L"Оплата прошла успешно. Сдача: " << money - totalSum << L" руб.\n\n";
+                                std::wcout << L"Оплата прошла успешно. Сдача: " << money - finalSumCheck << L" руб.\n\n";
                                 system("pause");
 
-                                cashBox += totalSum;
-                                cashIncome += totalSum;
-                                awardArr[currentId] += totalSum;
+                                cashBox += finalSumCheck;
+                                cashIncome += finalSumCheck;
+                                awardArr[currentId] += finalSumCheck;
 
                                 for (size_t i = 0; i < checkSize; i++)
                                 {
@@ -93,6 +103,8 @@ void Selling()
                                     currentStorageSize -= countArrCheck[i];
                                 }
                                 CheckArrDeleter();
+                                totalSumCheck = 0.0;
+                                finalSumCheck = 0.0;
                                 return;
                             }
                         }
@@ -127,8 +139,8 @@ void Selling()
                                 std::wcout << L"\nОплата прошла успешно\n\n";
                                 Sleep(1500);
 
-                                nonCashIncome += totalSum;
-                                awardArr[currentId] += totalSum;
+                                nonCashIncome += finalSumCheck;
+                                awardArr[currentId] += finalSumCheck;
 
                                 for (size_t i = 0; i < checkSize; i++)
                                 {
@@ -136,6 +148,8 @@ void Selling()
                                     currentStorageSize -= countArrCheck[i];
                                 }
                                 CheckArrDeleter();
+                                totalSumCheck = 0.0;
+                                finalSumCheck = 0.0;
                                 return;
                             }
                         }
@@ -157,6 +171,8 @@ void Selling()
                         currentStorageSize += countArrCheck[i];
                     }
                     CheckArrDeleter();
+                    totalSumCheck = 0.0;
+                    finalSumCheck = 0.0;
                     std::wcout << L"Отмена покупки\n";
                     Sleep(1000);
                     return;
@@ -214,14 +230,14 @@ void Selling()
                             totalPriceArrCheck[checkSize - 1] = count * priceArr[id];
 
                             countArr[id] -= count;
-                            totalSum += count * priceArr[id];
+                            totalSumCheck += count * priceArr[id];
                         }
                         else
                         {
                             countArrCheck[checkId] += count;
                             totalPriceArrCheck[checkId] += count * priceArr[id];
                             countArr[id] -= count;
-                            totalSum += count * priceArr[id];
+                            totalSumCheck += count * priceArr[id];
                         }
 
                         std::wcout << L"Товар добавлен в чек\n";
@@ -281,5 +297,66 @@ void ShowInCome()
     std::wcout << L"Общий доход смены: " << cashIncome + nonCashIncome << L"\n\n";
     system("pause");
 }
+
+void PositionDiscount()
+{
+    if (checkSize >= 5)
+    {
+        discountPercentCheck = 12.0;
+    }
+    else if (checkSize >= 3)
+    {
+        discountPercentCheck = 5.0;
+    }
+    else
+    {
+        discountPercentCheck = 0.0;
+    }
+}
+
+void EveryThirdDiscount()
+{
+    discountRubCheck = 0.0;
+
+    for (size_t i = 0; i < checkSize; i++)
+    {
+        if (countArrCheck[i] >= 3)
+        {
+            discountRubCheck += countArrCheck[i] / 3 * priceArrCheck[i];
+        }
+    }
+}
+
+void ApplyDiscounts()
+{
+    PositionDiscount();
+    EveryThirdDiscount();
+
+    finalSumCheck = (totalSumCheck - discountRubCheck)
+        * (1.0 - discountPercentCheck / 100.0);
+
+    if (discountRubCheck > 0.0 || discountPercentCheck > 0.0)
+    {
+        std::wcout << L"Были применены скидки:\n";
+
+        if (discountRubCheck > 0.0)
+        {
+            std::wcout << L"Каждый третий товар бесплатно: " << std::fixed << std::setprecision(2) << discountRubCheck << L" руб.\n";
+        }
+        if (discountPercentCheck > 0.0)
+        {
+            std::wcout << L"За количество позиций в чеке: -"  << discountPercentCheck << L"%\n";
+        }
+    }
+
+    std::wcout << std::fixed << std::setprecision(2) << L"Итого: " << totalSumCheck << L" -----> " << finalSumCheck << L" руб.\n\n";
+}
+    
+    
+
+
+
+
+
 
 

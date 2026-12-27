@@ -13,12 +13,21 @@ extern double* totalPriceArrCheck;
 extern double cashIncome;
 extern double nonCashIncome;
 extern double cashBox;
+extern double totalSumCheck;
+extern double finalSumCheck;
+extern double discountPercentCheck;
+extern double discountRubCheck;
+
+
 
 void Selling();
 void PrintCheck(const double& totalSum);
 void CheckArrDeleter();
 void ShowInCome();
 void InitCashBox();
+void ApplyDiscounts();
+void PositionDiscount();
+void EveryThirdDiscount();
 
 
 

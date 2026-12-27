@@ -760,7 +760,7 @@ void CreateNewStorage()
     std::wstring choose;
     sizeSt = 0;
     currentStorageSize = 0;
-    isSetCreated = true;
+    isStorageCreated = true; 
 
     if (isStorageCreated)
     {
@@ -784,7 +784,7 @@ void CreateNewStorage()
 
         while (true)
         {
-            std::wcout << L"Добавить ещё товар?\n1-Да\n2-Нет чтобы закончить заполнение\n";
+            std::wcout << L"Добавить ещё товар?\n1-Да\n2-Нет\n";
             Getline(choose);
 
             if (choose == L"1")
@@ -793,7 +793,7 @@ void CreateNewStorage()
             }
             else if (choose == L"2")
             {
-                std::wcout << L"Успешное заполненение склада\n\n";
+                std::wcout << L"Склад успешно заполнен\n\n";
                 Sleep(1500);
                 return;
             }

@@ -3,6 +3,7 @@
 void Start()
 {
 	srand(time(NULL));
+    InitCashBox();
 	
 	while (true) // главный цикл программы
 	{
